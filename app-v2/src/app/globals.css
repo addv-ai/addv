@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   ADDV Design System
+   Stripe 40 · Vercel 30 · Linear 20 · Raycast 10
+
+   Monochrome-first. One accent, used only for the primary action, links,
+   active nav state and the focus ring. Colour carries meaning here — the
+   page should read correctly in greyscale before any accent is applied.
+   ========================================================================== */
+
+:root {
+  --radius: 0.75rem;
+
+  /* Vercel-grade neutral ramp — true neutral, not tinted */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f4f4f5;
+  --neutral-200: #e4e4e7;
+  --neutral-300: #d4d4d8;
+  --neutral-400: #a1a1aa;
+  --neutral-500: #71717a;
+  --neutral-600: #52525b;
+  --neutral-700: #3f3f46;
+  --neutral-800: #27272a;
+  --neutral-900: #18181b;
+  --neutral-950: #09090b;
+
+  /* Single accent. Swap these five stops to rebrand the whole system. */
+  --accent-50: #eff6ff;
+  --accent-200: #bfdbfe;
+  --accent-500: #3b82f6;
+  --accent-600: #2563eb;
+  --accent-700: #1d4ed8;
+
+  /* Semantic roles */
+  --background: var(--neutral-0);
+  --tint: var(--neutral-50);
+  --card: var(--neutral-0);
+  --muted: var(--neutral-100);
+  --border: var(--neutral-200);
+  --foreground: var(--neutral-900);
+  --foreground-muted: var(--neutral-600);
+  --foreground-subtle: var(--neutral-500);
+  --accent: var(--accent-600);
+  --accent-foreground: #ffffff;
+
+  /*
+   * Tinted hover surface. shadcn's `outline` and `ghost` variants expect
+   * `accent` to be a muted surface with dark text on it; here `--accent` is the
+   * brand blue, so reusing it for a hover background painted blue text on blue.
+   * This is the surface those variants actually want.
+   */
+  --accent-subtle: var(--accent-50);
+
+  /*
+   * Logo plates stay light in both themes so dark-ink marks stay legible, and
+   * so do the inks printed on them — these are artwork colours belonging to the
+   * product brands, not theme colours, so they are deliberately absent from the
+   * `.dark` block below.
+   */
+  --plate: #ffffff;
+  --plate-border: var(--neutral-200);
+  --plate-ink: #14275e;
+  --plate-ink-sub: #5a6d95;
+  --plate-navy: #22304a;
+
+  /*
+   * The hero surface is the logo's own ground, sampled from the supplied file.
+   * Both official renditions are fully opaque, so on any other colour their
+   * edge shows and the logo reads as a pasted-in rectangle. Matching the
+   * surface to the rendition the theme uses is what lets the image dissolve
+   * into the page without the artwork being touched.
+   */
+  --hero-surface: #fcfcfe; /* = addv-logo.jpeg ground */
+}
+
+.dark {
+  --background: var(--neutral-950);
+  --tint: #101012;
+  --card: #131316;
+  --muted: var(--neutral-800);
+  --border: #26262a;
+  --foreground: #fafafa;
+  --foreground-muted: var(--neutral-400);
+  --foreground-subtle: var(--neutral-500);
+  --accent: var(--accent-500);
+  --accent-foreground: var(--neutral-950);
+  --accent-subtle: color-mix(in oklab, var(--accent-500) 16%, var(--neutral-950));
+
+  --plate: #f7f7f8;
+  --plate-border: #dedee2;
+
+  --hero-surface: #000000; /* = addv-logo.png ground */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-tint: var(--tint);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-plate: var(--plate);
+  --color-plate-border: var(--plate-border);
+  --color-plate-ink: var(--plate-ink);
+  --color-plate-ink-sub: var(--plate-ink-sub);
+  --color-plate-navy: var(--plate-navy);
+  --color-hero-surface: var(--hero-surface);
+
+  --color-neutral-950: var(--neutral-950);
+  --color-neutral-900: var(--neutral-900);
+
+  /* shadcn/ui components address these names by convention. Aliased onto the
+     ADDV roles so the primitives keep working and there is still one source
+     of truth for the value. */
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted-foreground: var(--foreground-muted);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --color-destructive: #dc2626;
+
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05), 0 2px 6px rgba(9, 9, 11, 0.04);
+  --shadow-md: 0 2px 4px rgba(9, 9, 11, 0.05), 0 8px 20px -6px rgba(9, 9, 11, 0.1);
+  --shadow-lg: 0 3px 6px rgba(9, 9, 11, 0.06), 0 18px 36px -12px rgba(9, 9, 11, 0.16);
+  --shadow-xl: 0 4px 8px rgba(9, 9, 11, 0.07), 0 28px 56px -20px rgba(9, 9, 11, 0.22);
+
+  /* Accent-tinted lift, for the primary action only. Uses `--accent` rather
+     than `--primary`: the latter exists only inside this block, so `var()` on
+     it resolves to nothing and voids the whole declaration. */
+  --shadow-accent: 0 12px 28px -10px color-mix(in oklab, var(--accent) 45%, transparent);
+
+  --animate-marquee: marquee var(--marquee-duration, 42s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 42s) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--marquee-gap, 2rem)));
+    }
+  }
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(calc(-100% - var(--marquee-gap, 2rem)));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Lenis owns scrolling; Next 16 no longer overrides this during routing. */
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /*
+   * A real outline rather than `outline: none` plus a box-shadow. It survives
+   * Windows High Contrast Mode, where box-shadow is dropped entirely and a
+   * shadow-only focus style leaves the user with nothing.
+   */
+  :focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--accent) 55%, transparent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .font-mono-label {
+    @apply font-mono text-[0.6875rem] font-medium tracking-[0.16em] uppercase;
+  }
+
+  /*
+   * Above-the-fold entrance. Transform only — never opacity. An element held
+   * at opacity 0 until JavaScript boots does not count as painted, which
+   * pushes LCP a full second past FCP.
+   */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .rise-1 {
+    animation-delay: 0.07s;
+  }
+  .rise-2 {
+    animation-delay: 0.14s;
+  }
+  .rise-3 {
+    animation-delay: 0.21s;
+  }
+  .rise-4 {
+    animation-delay: 0.28s;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* The one place glass is sanctioned: the sticky nav. Stacking it anywhere
+     else destroys contrast and costs paint. */
+  .glass {
+    background: color-mix(in oklab, var(--background) 72%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  /*
+   * The dark CTA band. A single soft accent bloom over near-black — the
+   * Stripe move of separating the ask from the page it sits on.
+   *
+   * Uses `--accent`, not `--primary`: `--color-primary` exists only inside
+   * `@theme` for Tailwind class generation, so `var(--primary)` resolves to
+   * nothing, and one invalid value voids the whole `background` shorthand.
+   * That is how this band once rendered white-on-white.
+   */
+  .cta-band {
+    background:
+      radial-gradient(
+        720px 340px at 82% 0%,
+        color-mix(in oklab, var(--accent) 30%, transparent) 0%,
+        transparent 68%
+      ),
+      var(--neutral-950);
+  }
+
+  /* Linear-style surface separation: a hairline that fades at both ends. */
+  .hairline {
+    background: linear-gradient(90deg, transparent, var(--border) 18%, var(--border) 82%, transparent);
+  }
+
+  /*
+   * Hero backdrop. Lives here rather than as an inline style so it stays in the
+   * token system and can be audited.
+   *
+   * Wider than the viewport on purpose. At 60% the ellipse had visible left and
+   * right shoulders on a narrow screen, so the wash read as a blob sitting
+   * behind the logo rather than as light falling from the top of the page.
+   *
+   * Kept low and short so it falls off before reaching the logo: the wash is
+   * blue and both logo grounds are neutral, so any overlap tints the page
+   * around the artwork and outlines it on hue even where luminance matches.
+   */
+  .hero-bloom {
+    background: radial-gradient(
+      125% 100% at 50% 0%,
+      color-mix(in oklab, var(--accent) 5%, transparent) 0%,
+      transparent 66%
+    );
+  }
+
+  .mask-edges {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rise {
+    animation: none;
+  }
+}
